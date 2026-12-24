@@ -1,6 +1,6 @@
 ---
 name: understanding-doc
-description: Build a layered, diagram-first understanding document (Markdown + mermaid) that a human reads before being asked to decide or to answer an understanding question. Each layer is its own file in a per-topic folder — layer 1 the whole big flow (once per topic), layer 2 one file per stage or concept (only when needed), layer 3 one file per decision with the problem spot highlighted in red — and a file already linked to the human is never edited, only superseded by a new version. Every diagram is grounded in real file:line evidence and syntax-checked. The chat then carries only a three-line read-here block (layer 1, 2, 3 links marked new / same as before / new version) and the question. Use before decision-question or improve-understanding ask the human anything, or when a human asks for an explanation document of a code flow, architecture, proposal, or trade-off.
+description: Build a layered, diagram-first understanding document (Markdown + mermaid) that a human reads before being asked to decide or to answer an understanding question. Each layer is its own file in a per-topic folder — layer 1 the whole big flow (once per topic), layer 2 one file per stage or concept (only when needed), layer 3 one file per decision with the problem spot highlighted in red — and a file already linked to the human is never edited, only superseded by a new version. Every diagram is grounded in real file:line evidence and syntax-checked. The chat then carries only a three-line read-here block (layer 1, 2, 3 links marked new / same as before / new version) and the question. Use when a human asks for an explanation document of a code flow, architecture, proposal, or trade-off.
 ---
 
 # Understanding Doc
@@ -11,7 +11,6 @@ description: Build a layered, diagram-first understanding document (Markdown + m
 
 ## 언제 쓰나
 
-- `decision-question` 과 `improve-understanding` 이 사람에게 묻기 전에 이 파일을 읽고 따른다.
 - 사람이 설명 문서를 직접 청할 때 단독으로 쓴다. 단독이면 [읽을 곳](#대화에-주는-읽을-곳) 블록과 층마다 한 줄 요약을 알리고 끝낸다.
 
 ## 읽는 사람
