@@ -5,82 +5,132 @@ description: Explore a project's documentation (documents and code comments) and
 
 # Improve Docs
 
-In this skill, documentation means documents and code comments.
+Reduce the cost of finding and maintaining documentation. Here, documentation means both documents and code comments.
 
-Reduce the cost of navigating and maintaining documentation. Keep related information together so readers can understand it in context. Maintain each fact in one authoritative location, and enable readers to find what they need by opening as few documents as possible. Keep only documents and content that a current reader needs, and write them so they do not need updating every time the code changes.
+- Keep related information together so readers can understand it by opening few documents.
+- Maintain each fact in only one place.
+- Keep only what current readers need, and write it so that it does not need updating every time the code changes.
 
-If the user provides a target path or goal, treat it as the scope of the investigation. Otherwise, investigate documentation across the repository, but do not modify anything until you have presented candidate improvements and the user has selected their scope.
+If the user provides a path or goal, that is the scope to investigate and modify. Otherwise, the scope is the entire repository.
 
 ## Evaluation Criteria
 
-Use the following questions to identify friction in the documentation structure. Do not base conclusions on a checklist score alone. Base them on the actual navigation overhead and confusion encountered while exploring the repository.
+While exploring, look for places where any of the following applies. Do not assign scores; judge from where you actually got lost or confused.
 
-- Must a reader repeatedly move between several short documents to understand one concept?
-- Does a document merely redirect the reader instead of providing useful information itself?
-- Is the same fact maintained independently in multiple documents or comments, or copied from code or configuration (values, file lists, counts, line numbers, status), so that someone must update it by hand whenever the source changes?
-- Are the roles of ADRs, which preserve decision-time context, and continuously updated references mixed together?
-- Would removing a document and merging its content into the canonical source simplify navigation and maintenance?
-- Would any current reader or task miss this document, section, or comment if it were deleted outright, or does it exist only because it was once written?
-- Can readers predict where information lives and what role a document serves from entry-point documents, titles, and links alone?
+**Hard to find**
 
-Treat documents with the same topic, audience, and change cadence as consolidation candidates. Do not force documents together when their change cadences differ or they need to be read independently.
+- Understanding one concept requires moving between several short documents.
+- Entry-point documents, titles, and links alone do not show what is where.
+
+**Unclear role**
+
+- A document only redirects readers elsewhere and provides no information itself.
+- ADRs, which preserve decision-time context, are mixed with continuously updated references.
+
+**Duplicated**
+
+- The same fact is maintained separately in multiple documents or comments.
+- Values, file lists, counts, line numbers, or status are copied from code or configuration, so they must be updated by hand whenever the source changes.
+
+**Not needed**
+
+- A document, section, or comment remains only because it was once written, and no reader or task would miss it.
+
+**No reason to be separate**
+
+- Documents are split even though they share the same topic, audience, and change cadence. Do not consolidate documents that have different change cadences or need to be read independently.
 
 ## Process
 
 ### 1. Explore
 
-First, read the repository instructions and root entry-point documents. Then inspect the documentation tree within scope, each document's role, relative links, anchors, orphaned documents, and broken links.
+Explore in the following order. Do not modify anything during this step.
 
-Read the code and configuration described by the documentation to verify facts. Use code and configuration only as evidence; apart from comments, do not modify them with this skill. Read existing ADRs, and do not reopen settled decisions without evidence.
+1. **Rules and entry points**: Read the repository instructions and root entry-point documents.
+2. **Documents and comments**: Identify which documents and code comments are within scope and what role each one serves.
+3. **Connections**: Find broken links and anchors, and documents that nothing links to. Also check links from outside the scope that point into it.
+4. **Facts**: Check that documents and comments match the actual code and configuration.
+5. **Past decisions**: Read ADRs if there are any. Do not reopen settled decisions without new evidence.
 
-### 2. Identify Improvement Candidates
+### 2. Sort and Obtain Approval
 
-Cluster related documents according to friction actually encountered during exploration. Include the following information for every candidate:
+Group related documents into clusters according to friction actually encountered during exploration, and divide the improvements into two kinds.
 
-- **Scope**: The relevant documents and the topic they cover
-- **Problem**: Observed friction, such as navigation overhead, duplication, unclear roles, or broken links
-- **Proposed change**: What to keep, consolidate, move, or delete, and which document should become the canonical source
-- **Benefit**: How the change reduces navigation and duplicate-maintenance costs
-- **Risk**: Potential information loss, broken external links, conflicting change cadences, or other concerns
-- **Recommendation strength**: One of `Strongly recommended`, `Worth considering`, or `Speculative`
+**Apply directly**
 
-If there are no worthwhile candidates, do not invent any. Report what you investigated and why no improvement is necessary.
+- Content changes within the requested scope: editing, deleting, or adding text and comments, and moving sections between documents
 
-### 3. Present Candidates and Obtain Approval
+**Needs approval**
 
-Present candidates in recommendation order in the chat. State which candidate should be addressed first and why. Do not create a separate planning document or HTML report.
+- Structural changes, such as adding, consolidating, splitting, moving, or deleting document files
+- Any change outside the requested scope
 
-Do not make structural documentation changes—such as consolidation, relocation, or deletion—until the user selects a candidate and explicitly approves the scope. Do not modify documents while waiting for approval. If a simple link repair or wording reduction falls outside the approved scope, disclose it and obtain approval before proceeding.
+If anything needs approval, present all of it at once in the chat, in recommendation order, before modifying anything, and wait for the answer. If nothing does, proceed without asking. Write the following for each candidate.
 
-### 4. Modify
+- **Target**: Which documents are involved and what they cover
+- **Problem**: What friction was encountered
+- **Proposal**: What to keep, consolidate, move, or delete, and which document should become the canonical source
+- **Benefit**: How finding or maintaining information becomes easier
+- **Risk**: What could go wrong, such as information loss or broken external links
+- **Recommendation strength**: `Strongly recommended` or `Worth considering`
 
-Process one selected documentation cluster at a time. Keep diffs small and follow these principles:
+If there is nothing to improve, do not invent anything. Report what you investigated and why no improvement is necessary.
 
-- Keep each duplicated fact in the single document that is most authoritative and updated first. Replace other copies with relative links. When code or configuration holds the fact, it is the canonical source: name the file or command instead of copying values.
-- Delete content that no current reader needs instead of moving or consolidating it. Unless a document, section, or comment is clearly needed, propose deleting it.
-- Keep a comment only for what the code cannot say, such as why or a non-obvious constraint. Delete comments that restate the code.
-- Write what stays stable (purpose, rationale, where to look) rather than details that change with the code (exact values, file lists, counts, line numbers).
-- When consolidating fragments, preserve proper nouns, commands, code, error messages, evidence, and meaning.
-- Keep decisions whose date and rationale are fixed in ADRs. Keep continuously changing information—such as glossaries, current status, and operational procedures—in living references.
-- Update every internal reference to a document that was moved or deleted.
-- Follow the repository's conventions for prose style, location, filenames, frontmatter, and links. Do not impose a new schema unless the repository requires it.
+### 3. Modify
 
-### 5. Validate and Report
+Make the approved structural changes first, then edit content in the resulting structure. Leave anything that was not approved as it is and continue with the rest. If something new that needs approval comes up while modifying, do not change it; include it in the report.
 
-After making changes, verify all of the following:
+Process one documentation cluster at a time and keep diffs small.
 
-- No references remain to paths that were moved or deleted.
-- Relative links and internal anchors resolve to real targets.
+**Delete what is not needed**
+
+- Delete sections, comments, and sentences that no reader or task would miss.
+- Delete comments that restate the code. Keep only what the code cannot say, such as why or a non-obvious constraint.
+
+**Keep each fact in one place**
+
+- Keep a duplicated fact only in the document that is most authoritative and is the first to be updated when the fact changes, and replace other copies with relative links.
+- For facts held in code or configuration, state where to check them instead of copying values.
+
+**Write so that updates are rarely needed**
+
+- Write the purpose, rationale, and where to look instead of exact values, file lists, counts, and line numbers.
+- In rules, state the condition they apply to. Do not use specific function or file names as examples; let readers find individual cases in the code.
+- Follow the repository's conventions for prose style, location, filenames, frontmatter, and links.
+
+**Keep content and links intact when moving or consolidating**
+
+- Even when shortening text, keep names, commands, code, error messages, and evidence exactly as they were. Do not change the meaning.
+- Update every link and path that pointed to a moved or deleted document or section. If any of them are outside the requested scope, include them in the approval request in step 2.
+
+### 4. Validate and Report
+
+After making changes, verify the following.
+
+**Only permitted changes were made**
+
+- Nothing outside the requested or approved scope changed, and every structural change was approved.
 - In code files, only comments changed.
-- Entry-point documents and indexes accurately reflect the current documentation structure.
-- No facts, constraints, or decision rationale from before the consolidation were omitted or had their meaning changed, except deletions the user approved.
-- No document within the approved cluster still duplicates a fact maintained elsewhere in that cluster or in code or configuration.
 
-Report the documents changed, what was deleted, the designated SSOTs, the validation performed, and any unresolved risks.
+**Content is intact**
+
+- Apart from intentional deletions, no facts, constraints, or decision rationale were lost or changed in meaning.
+- The changed documentation cluster contains no duplicated facts and no facts copied from code or configuration.
+
+**Navigation is unbroken**
+
+- All links and anchors resolve to real targets, and nothing points to a moved or deleted document or section.
+- Entry-point documents and indexes match the current documentation structure.
+
+After verification, report the following:
+
+- Documents changed and SSOTs designated
+- What was deleted and why
+- Validation performed
+- Remaining candidates that need approval and unresolved risks
 
 ## Safety Boundaries
 
-- Modify documentation files and code comments only. Do not change code behavior, runtime configuration, types, or generated artifacts.
-- If repository instructions conflict with the user's request, stop and explain the conflict.
-- Do not invent uncertain facts or designate an unsupported canonical source. Obtain evidence from code, configuration, ADRs, or the user.
-- Do not make changes beyond the candidates and scope approved by the user.
+- Modify documents and code comments only. Do not change code behavior, configuration, types, or generated files.
+- If repository instructions conflict with the user's request, stop and explain what conflicts.
+- Do not invent uncertain facts or designate a canonical source without evidence. Check code, configuration, and ADRs first; if the answer is not there, ask the user.
