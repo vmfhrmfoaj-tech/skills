@@ -27,8 +27,10 @@ Include decisions reached through the user dialogue. Distinguish agreed decision
 
 ### Modules and files
 
-| Module or construct | Responsibility | Interface/callers | Dependencies | File action |
-| --- | --- | --- | --- | --- |
+| Change | Module or construct | Responsibility | Interface/callers | Dependencies | File |
+| --- | --- | --- | --- | --- | --- |
+
+In the Change column, use one of `🟢 Added`, `🟡 Modified`, `🔴 Removed`, or `Unchanged`. It must match the marking in the structural diagram. Base it on the module or construct, not the file. If the action on the file differs, note it in the File column, for example `<file>` (modified).
 
 Use "module or construct" broadly: it may be a class, interface/protocol, function module, state owner, data type, adapter, or another paradigm-appropriate unit.
 
@@ -62,6 +64,24 @@ flowchart LR
     FeatureModule --> Policy
     FeatureModule -->|seam| ExternalPort
     ExternalAdapter -. implements .-> ExternalPort
+```
+
+When the design changes an existing structure, mark the changes with color. Edge numbers in `linkStyle` start at 0.
+
+```mermaid
+flowchart LR
+    Caller["Modified: Caller"] -->|"Added: public interface"| FeatureModule["Added: FeatureModule"]
+    FeatureModule -->|"Added: seam"| ExternalPort["ExternalPort"]
+    Caller -->|"Removed: direct call"| ExternalPort
+    LegacyHelper["Removed: LegacyHelper"]
+    classDef added fill:#dfd,stroke:#2a2,stroke-width:2px,color:#000
+    classDef changed fill:#ffd,stroke:#b90,stroke-width:2px,color:#000
+    classDef removed fill:#fdd,stroke:#d33,stroke-width:2px,stroke-dasharray:5,color:#000
+    class FeatureModule added
+    class Caller changed
+    class LegacyHelper removed
+    linkStyle 0,1 stroke:#2a2,stroke-width:2px
+    linkStyle 2 stroke:#d33,stroke-width:2px,stroke-dasharray:5
 ```
 
 Use a class diagram only when it describes the actual paradigm:

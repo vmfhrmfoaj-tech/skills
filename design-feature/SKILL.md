@@ -75,6 +75,12 @@ Turn agreed responsibilities into concrete interfaces, modules, types, and file 
 
 Always include a Mermaid structural or dependency diagram. Use `classDiagram` only when classes and their relationships are the clearest representation; otherwise use `flowchart`. Add a Mermaid `sequenceDiagram` when behavior crosses multiple modules or seams and ordering materially matters. When diagrams would reduce implementation ambiguity, include as many as are useful, such as dependency/structure, sequence, state, data flow, lifecycle, or module boundary diagrams. Diagrams must clarify implementation decisions rather than decorate the document, and every diagram must agree with the written responsibilities, call direction, state transitions, and data flow.
 
+Mark what changes with the same colors in the structural diagram and the file table: green for added, yellow for modified, red for removed, and no color for unchanged. Do not use color for any other meaning.
+
+- Draw the structural diagram that shows changes as a `flowchart`, overlaying the changes on the current structure. Do not leave out what is being removed; draw it in red. If class relationships need to be shown in more detail, add a separate `classDiagram`.
+- Prefix the labels of changed nodes and edges with `Added:`, `Modified:`, or `Removed:` so they are clear even when color is not visible.
+- If the design is entirely new and does not connect to any existing structure, do not use color in the structural diagram.
+
 Mermaid syntax guardrail: Always quote Mermaid node, edge, and subgraph labels with double quotes, for example `A["loadConfig(env)"]`. Never include `;` in `sequenceDiagram` messages. Never use `end` as a node id.
 
 ### 6. Add the TDD implementation strategy
@@ -98,7 +104,7 @@ Read [design-output-template.md](design-output-template.md) and use its output c
 - Every requirement maps to an owner, interface behavior, and test scenario.
 - Each dependency arrow agrees with the stated ownership and dependency direction.
 - Each abstraction passes the deletion test and has a justified seam.
-- The structural diagram matches the file and responsibility tables.
+- The structural diagram matches the file and responsibility tables, including which items are marked added, modified, or removed.
 - The TDD slices exercise public behavior and can be implemented one at a time.
 - No unresolved meaningful decision is hidden in an assumption.
 
